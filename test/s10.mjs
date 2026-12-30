@@ -1,0 +1,2 @@
+export default async({snap,at,ev})=>{console.log(await ev(()=>{const g=__g,o=[];g.start('free',true);for(let k=0;k<6;k++){for(let i=0;i<900;i++){g.G.od=2;g.W.v=50;g.G.mode=='run'||g.G.mode=='cine'||g.start('free',true);g.step(.016);if(i%60==0)g.draw()}o.push([g.W.s|0,g.R.info.memory.geometries,g.R.info.memory.textures,g.chunks.size,g.ranges.size].join('/'))}return o.join('  ')}));
+let i=0;for(const[s,u]of [[200,0],[1100,2],[2050,-2],[3000,0]]){await at(s,{u,clean:1,seed:1});await ev(()=>{for(let i=0;i<10;i++)__g.draw()});await snap('p'+i++)}}

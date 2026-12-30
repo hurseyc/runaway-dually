@@ -1,0 +1,3 @@
+export default async({snap,at,ev})=>{console.log(JSON.stringify(await ev(()=>{const g=__g;g.start('free',true);const o={sd:g.G.seed,riv:[],town:g.townOf(0),lots:[],over:g.overAt(0)};for(let s=0;s<2600;s+=60)o.riv.push(+g.river(s).toFixed(1));for(let i=0;i<20;i++){const q=g.lot(i);if(q)o.lots.push([q.s|0,q.k,q.side])}return o})));
+for(const[n,s,u]of [['a',130,-4],['b',0,0],['c',0,0],['d',0,0]]){let S=s;if(n=='b')S=await ev(()=>__g.townOf(0).at+25);if(n=='c')S=await ev(()=>{for(let i=0;i<20;i++){const q=__g.lot(i);if(q&&q.k!='tower')return q.s-45}});if(n=='d')S=await ev(()=>{for(let i=0;i<5;i++){const q=__g.overAt(i);if(q)return q.s-45}});await at(S,{u});await snap(n)}
+for(const[n,s]of [['e',900],['f',1700],['g',2500],['h',3500]]){await at(s);await snap(n)}}

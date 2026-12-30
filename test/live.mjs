@@ -1,0 +1,11 @@
+import {createRequire} from 'module';import fs from 'fs';const require=createRequire('/opt/node-tools/');let pw;for(const p of ['/opt/node22/lib/node_modules/playwright','/opt/node-tools/node_modules/playwright'])try{pw=require(p);break}catch(e){}
+const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const c=await b.newContext({...pw.devices['iPhone 13'],viewport:{width:240,height:480},deviceScaleFactor:1});const p=await c.newPage();let err=0;
+p.on('console',m=>{if(m.type()=='error'&&!/ERR_FAILED/.test(m.text())){err++;console.log(m.text().slice(0,600))}});p.on('pageerror',e=>{err++;console.log('PAGEERR',e.stack?.slice(0,600))});
+await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://g/'))return r.fulfill({body:fs.readFileSync('../index.html'),contentType:'text/html'});const m=/three@[\d.]+\/build\/(.+)$/.exec(u);if(m)return r.fulfill({body:fs.readFileSync('node_modules/three/build/'+m[1]),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}});return r.abort()});
+await p.goto('http://g/#beat-3f-3000-Dana');await p.waitForSelector('#title:not([hidden])',{timeout:120000});await p.waitForTimeout(1500);
+console.log('title ok', await p.textContent('#play'));await p.tap('#play');await p.waitForTimeout(600);await p.tap('#howGo');await p.waitForTimeout(2500);await p.tap('#skip').catch(()=>{});await p.waitForTimeout(12000);
+console.log('dist',await p.textContent('#dist'),'mph',await p.textContent('#mph'));await p.touchscreen.tap(100,250);await p.waitForTimeout(1500);await p.tap('#pause');await p.waitForTimeout(400);
+for(let i=0;i<3;i++){await p.tap('#gfx');await p.waitForTimeout(1500);console.log(await p.textContent('#gfx'))}
+await p.screenshot({path:'pause.png'});await p.tap('#res');await p.waitForTimeout(2500);await p.tap('#pause');await p.waitForTimeout(300);await p.tap('#quit');await p.waitForTimeout(2500);await p.screenshot({path:'over.png'});console.log('over',await p.isVisible('#over'));await p.tap('#shB');await p.waitForTimeout(800);await p.screenshot({path:'share.png'});await p.tap('#share .back');await p.tap('#homeB');await p.waitForTimeout(1500);console.log('home',await p.isVisible('#title'),'save',await p.evaluate(()=>localStorage.getItem('runaway-dually-1')),'errors',err);
+await b.close();

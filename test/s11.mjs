@@ -1,0 +1,4 @@
+export default async({ev,p})=>{await p.addStyleTag({content:'#flash,#pops,#call{display:none}'});
+console.log(await ev(()=>{const g=__g,V=g.V,c={};let hit=null;for(let sd=1;sd<41;sd++){g.G.rival={seed:sd*7919,ft:9e4,n:'a'};g.start('rival',true);for(let i=0;i<30;i++){const q=g.lot(i);if(!q)continue;c[q.k]=(c[q.k]||0)+1;if(q.k=='tower'&&!hit&&q.s<1800)hit=[sd*7919,i]}}
+if(hit){g.G.rival={seed:hit[0],ft:9e4,n:'a'};g.start('rival',true);const q=g.lot(hit[1]);g.W.s=q.s-60;g.stream(g.W.s,true);g.G.cam0=1;g.step(.01);const f={P:V(),F:V(),R:V(),U:V()};g.Path.at(q.s-55,f);g.cam.position.copy(f.P).addScaledVector(f.U,3.4);g.Path.at(q.s,f);g.cam.up.set(0,1,0);g.cam.lookAt(f.P.clone().addScaledVector(f.R,q.side*14).addScaledVector(f.U,8));for(let i=0;i<10;i++)g.draw()}
+return JSON.stringify([c,hit])}));await p.screenshot({path:'o11/a.png'})}

@@ -1,0 +1,1 @@
+export default async({snap,at,ev})=>{let i=0;for(const[s,u]of [[150,-5],[930,0],[1330,-2],[1800,1],[2500,-4],[2700,0],[3300,2],[3800,0]]){await at(s,{u,clean:1,seed:1});await ev(()=>{for(let i=0;i<10;i++)__g.draw()});await snap('p'+i++)}}
