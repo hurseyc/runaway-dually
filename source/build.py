@@ -1,7 +1,7 @@
 import re,os
-H=os.path.expanduser('~/game/')
+H=os.path.dirname(os.path.abspath(__file__))+'/'
 t=open(H+'orig.html').read()
-rd=lambda f:open(H+'src/'+f).read().rstrip('\n')
+rd=lambda f:open(H+f).read().rstrip('\n')
 def rep(a,b,n=1):
     global t
     c=t.count(a)
@@ -194,6 +194,11 @@ rep("ds<1.5+r*.5&&du<1.1+hw&&w.h<2.6)","ds<1.5+r*.5&&du<1.1+hw&&w.h<(g.mag>0?12:
 rep("call('Magnet',1)","call('Magnet',1,'Pulls in nuts and boosters')")
 rep("G.odN++;","G.odN++;G.odx=0;")
 rep("window.__g={","window.__g={crew,JOB,addGoat,willMiss,scarf,")
+# hosting: links point at whatever address the game is played from, and the picture saves without the Claude app
+rep("const link=()=>`${GAME_URL}#beat-","const link=()=>`${window.claude?GAME_URL:location.origin+location.pathname}#beat-")
+rep("let dl=null;try{window.claude","let dl=null;if(!window.claude){dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}};$('save').hidden=false}\ntry{window.claude")
+D='Steer a runaway truck wheel down a mountain highway and smash everything on the way.'
+rep('<meta name="viewport"',f'<meta name="description" content="{D}">\n<meta property="og:title" content="Runaway Dually">\n<meta property="og:description" content="{D}">\n<meta property="og:type" content="website">\n<meta name="viewport"')
 assert '@@' not in t
-open(H+'index.html','w').write(t)
+open(H+'../index.html','w').write(t)
 print('built',len(t))

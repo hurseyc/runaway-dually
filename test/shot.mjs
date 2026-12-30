@@ -4,7 +4,7 @@ const [,,file,script,out='out',size='390x844',gq='high']=process.argv;const [w,h
 const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1});
 p.on('console',m=>{const t=m.text();if(!/GPU stall|fallback|preload/.test(t))console.log('['+m.type()+']',t.slice(0,1800))});p.on('pageerror',e=>console.log('PAGEERR',e.stack?.slice(0,900)));
-const root='/root/game/test/node_modules/three/build/';const R=fs.existsSync(root)?root:process.env.HOME+'/game/test/node_modules/three/build/';
+const R='node_modules/three/build/';
 await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://g/'))return r.fulfill({body:fs.readFileSync(file),contentType:'text/html'});const m=/three@[\d.]+\/build\/(.+)$/.exec(u);if(m)return r.fulfill({body:fs.readFileSync(R+m[1]),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}});return r.abort()});
 await p.addInitScript(gq=>{window.__TEST=1;let s=1234;Math.random=()=>{s=Math.imul(s^s>>>15,s|1)+0x6D2B79F5|0;return((s^s>>>14)>>>0)/4294967296};localStorage.setItem('runaway-dually-1',JSON.stringify({how:1,runs:9,gq}))},gq);
 await p.goto('http://g/');await p.waitForFunction(()=>window.__g,null,{timeout:240000});

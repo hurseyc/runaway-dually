@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Runaway Dually</title>
 <meta name="claude:search" content="Runaway Dually is a 3D downhill arcade game for phones. A semi jackknifes, its dual wheel snaps off, and you steer it down a mountain highway smashing cars, buses, melon stands and porta-potties before it runs out of speed. The road passes procedural mountains, forests, rivers, farms and small towns under drifting clouds and fog. It has power-ups, garage upgrades, missions, a daily run and challenge links. Similar to an endless runner or smash-and-dash game.">
+<meta name="description" content="Steer a runaway truck wheel down a mountain highway and smash everything on the way.">
+<meta property="og:title" content="Runaway Dually">
+<meta property="og:description" content="Steer a runaway truck wheel down a mountain highway and smash everything on the way.">
+<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1c2326">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1457,7 +1461,7 @@ function finish(){const g=G,ft=Math.round(g.dist*FT);g.mode='over';g.ft=ft;if(!g
 
 /* ---------- challenge links and the picture card ---------- */
 const clean=s=>(s||'').replace(/[^A-Za-z0-9]/g,'').slice(0,10);
-const link=()=>`${GAME_URL}#beat-${(G.seed>>>0).toString(36)}-${G.ft}-${clean(S.name)||'Me'}`;
+const link=()=>`${window.claude?GAME_URL:location.origin+location.pathname}#beat-${(G.seed>>>0).toString(36)}-${G.ft}-${clean(S.name)||'Me'}`;
 function readHash(){const m=/^#beat-([0-9a-z]{1,8})-(\d{1,7})-([A-Za-z0-9]{1,10})$/.exec(location.hash);if(!m)return;G.rival={seed:parseInt(m[1],36)|0,ft:+m[2],n:m[3]};const r=$('rival');r.hidden=false;r.replaceChildren(el('b',0,`Beat ${G.rival.n}`),`${fmt(G.rival.ft)} ft on this exact road`);$('play').textContent='Take the challenge'}
 addEventListener('hashchange',readHash);
 function card(){const c=el('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');g.fillStyle='#15191b';g.fillRect(0,0,1080,1350);const p=G.shot;if(p){const k=max(1080/p.width,1350/p.height);g.drawImage(p,(1080-p.width*k)/2,(1350-p.height*k)*.55,p.width*k,p.height*k)}
@@ -1466,7 +1470,8 @@ function card(){const c=el('canvas');c.width=1080;c.height=1350;const g=c.getCon
 let cardC;function openShare(){$('nm').value=S.name;cardC=card();$('card').src=cardC.toDataURL('image/jpeg',.88);$('copy').textContent='Copy challenge link';show('share')}
 $('nm').oninput=()=>{S.name=clean($('nm').value);save()};$('nm').onchange=()=>{$('nm').value=S.name;cardC=card();$('card').src=cardC.toDataURL('image/jpeg',.88)};
 $('copy').onclick=async()=>{S.name=clean($('nm').value);save();const t=`I rolled ${fmt(G.ft)} ft and did $${fmt(G.usd)} in damage in Runaway Dually. Beat me: ${link()}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied. Go start trouble'}catch(e){const n=$('shn');n.textContent=t;n.style.userSelect=n.style.webkitUserSelect='text'}};
-let dl=null;try{window.claude?.use?.('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{})}catch(e){}
+let dl=null;if(!window.claude){dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}};$('save').hidden=false}
+try{window.claude?.use?.('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{})}catch(e){}
 $('save').onclick=()=>cardC.toBlob(async b=>{try{await dl.save({filename:`runaway-dually-${G.ft}ft.jpg`,data:b})}catch(e){$('shn').textContent='Not saved. Press and hold the picture instead.'}},'image/jpeg',.9);
 
 /* ---------- navigation ---------- */
